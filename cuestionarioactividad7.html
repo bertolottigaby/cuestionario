@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuestionario de Química - Óxidos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1 { color: #003366; }
+    .question { margin-bottom: 20px; padding: 15px; border-radius: 10px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    button { margin-top: 10px; padding: 8px 15px; background: #003366; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0055aa; }
+    .result { margin-top: 15px; font-weight: bold; }
+    .correct { background-color: #c8e6c9; } /* verde suave */
+    .incorrect { background-color: #ffcdd2; } /* rojo suave */
+  </style>
+</head>
+<body>
+
+<h1>Cuestionario: Fórmulas Químicas y Nomenclatura</h1>
+<p>Resuelve primero en tu carpeta. Luego marca la opción que crees correcta.</p>
+
+<div id="quiz"></div>
+
+<button onclick="checkAnswers()">Finalizar cuestionario</button>
+
+<div id="score" class="result"></div>
+
+<script>
+const questions = [
+  { q: "1. ¿Cuál es el nombre correcto de Fe₂O₃?", options: ["Óxido de hierro (III)", "Óxido férrico", "Trióxido de dihierro", "Todas son correctas"], answer: 3 },
+  { q: "2. ¿Cuál es la fórmula del óxido de calcio?", options: ["CaO", "Ca₂O₃", "Ca₂O", "Ca₃O₂"], answer: 0 },
+  { q: "3. El número de oxidación del azufre en SO₃ es:", options: ["+2", "+4", "+6", "-2"], answer: 2 },
+  { q: "4. El nombre IUPAC de CO₂ es:", options: ["Óxido de carbono (IV)", "Dióxido de carbono", "Anhídrido carbónico", "Todas son correctas"], answer: 3 },
+  { q: "5. Fórmula del óxido de aluminio:", options: ["AlO", "Al₂O₃", "Al₃O₂", "AlO₂"], answer: 1 },
+  { q: "6. ¿Qué nombre corresponde a N₂O₅?", options: ["Pentóxido de dinitrógeno", "Anhídrido nítrico", "Óxido de nitrógeno (V)", "Todas son correctas"], answer: 3 },
+  { q: "7. Número de oxidación del fósforo en P₂O₃:", options: ["+3", "+5", -3, "+2"], answer: 0 },
+  { q: "8. El nombre tradicional de Cu₂O es:", options: ["Óxido cúprico", "Óxido cuproso", "Óxido de cobre (I)", "Ambos: b y c"], answer: 3 },
+  { q: "9. Fórmula del óxido férrico:", options: ["FeO", "Fe₂O₃", "Fe₂O", "Fe₃O₂"], answer: 1 },
+  { q: "10. El nombre correcto de MnO₂ es:", options: ["Óxido de manganeso (IV)", "Dióxido de manganeso", "Peróxido de manganeso", "a y b son correctas"], answer: 3 }
+];
+
+function buildQuiz() {
+  const quizContainer = document.getElementById("quiz");
+  questions.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<p>${item.q}</p>` +
+      item.options.map((opt, i) =>
+        `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label><br>`
+      ).join("");
+    quizContainer.appendChild(div);
+  });
+}
+
+function checkAnswers() {
+  let score = 0;
+  questions.forEach((item, index) => {
+    const radios = document.getElementsByName(`q${index}`);
+    radios.forEach(radio => {
+      radio.disabled = true; // bloquea cambios
+      if (radio.checked) {
+        if (parseInt(radio.value) === item.answer) {
+          radio.parentElement.classList.add("correct");
+          score++;
+        } else {
+          radio.parentElement.classList.add("incorrect");
+        }
+      }
+    });
+  });
+  document.getElementById("score").innerText = 
+    `Tu puntaje: ${score} de ${questions.length}`;
+}
+
+buildQuiz();
+</script>
+
+</body>
+</html>
